@@ -1,4 +1,4 @@
-package main
+package storage
 
 import (
 	"fmt"
@@ -254,18 +254,4 @@ func (s *CSVStorage) binarySearch(lines []string, id int64) (int, int, int, erro
 		}
 	}
 	return -1, -1, -1, fmt.Errorf("id not found: %d", id)
-}
-
-func main() {
-	fmt.Println("CSV Storage initialized.")
-	storage := NewCSVStorage("storage")
-	data, err := storage.ReadDataRange(1754410172173, 1754410172173)
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
-	for _, item := range data {
-		fmt.Printf("index: %d,Value: %s", item.Offset, item.Value)
-	}
-	// fmt.Println("Read data:", data)
 }

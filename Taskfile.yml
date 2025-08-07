@@ -14,3 +14,11 @@ tasks:
     cmds:
       - go run main.go
     silent: true
+  temp:
+    cmds:
+      - go run internal/temp/test.go
+    silent: true
+  task:
+    cmds:
+      - go run test/task.go
+    silent: true
